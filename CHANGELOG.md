@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Added a disk-reclaim script (`scripts/ollama-prune.sh`) that lists your models, prints the exact `ollama rm` command to free the space, and — with `--apply` — removes them and reports the freed space; it dry-runs by default so it never deletes anything you didn’t ask for.
 - Added a FAQ entry for when the desktop app can't reach the local model even though `curl http://localhost:11434` works (`docs/05-faq.md`).
 - Added a disk-usage script (`scripts/ollama-disk.sh`) that reports the total model-library size, free space, and a per-model breakdown, largest first.
 - Added a FAQ entry for when the first `git push` asks for a password or fails with `Permission denied (publickey)` (`docs/05-faq.md`).
