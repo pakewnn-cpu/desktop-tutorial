@@ -48,6 +48,7 @@ bash scripts/setup.sh
 > Rebuilding the desktop is the slow part; the config is cheap to lose. Run `bash scripts/backup-config.sh` to snapshot your git identity and Ollama settings into a timestamped backup — model weights are excluded, so it stays small.
 > And when the model library grows, `bash scripts/ollama-prune.sh` shows what you can safely remove — it dry-runs first and only deletes with --apply.
 > And when you move to a new machine, `bash scripts/restore-config.sh` reads the newest backup and puts your config back — it dry-runs first and backs up anything it would overwrite, so it is always reversible.
+> And to see what backups you have, `bash scripts/list-backups.sh` lists them newest first with size and time, marks the one restore-config.sh will use, and peeks at what it holds — it only reads, never deletes.
 
 ## Requirements
 
@@ -73,6 +74,7 @@ Before you run `setup.sh`, make sure your machine meets these:
 - ✅ a **disk-check** script to see how much space your models are using
 - ✅ a **prune** script to reclaim disk from models you no longer use (it dry-runs first)
 - ✅ a **backup + restore** pair to snapshot your config and put it back later (restore dry-runs first)
+- ✅ a **backup-list** script to see what backups you have, newest first, with size and time
 - ✅ a guide written **for self-taught developers**
 
 ## FAQ

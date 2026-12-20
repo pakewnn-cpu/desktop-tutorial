@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Added a backup-listing script (`scripts/list-backups.sh`) that shows every config backup newest first with its size and a human-readable time, marks the one `restore-config.sh` will use, and peeks at what it holds; it only reads, never deletes or changes a backup.
 - Added a config-restore script (`scripts/restore-config.sh`) that reads a backup made by `backup-config.sh` and puts your git identity and Ollama settings back; it dry-runs by default and, with `--apply`, backs up anything it would overwrite so a restore is always reversible. Model weights are never restored.
 - Added a disk-reclaim script (`scripts/ollama-prune.sh`) that lists your models, prints the exact `ollama rm` command to free the space, and — with `--apply` — removes them and reports the freed space; it dry-runs by default so it never deletes anything you didn’t ask for.
 - Added a FAQ entry for when the desktop app can't reach the local model even though `curl http://localhost:11434` works (`docs/05-faq.md`).
