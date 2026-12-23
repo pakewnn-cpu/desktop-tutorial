@@ -49,6 +49,7 @@ bash scripts/setup.sh
 > And when the model library grows, `bash scripts/ollama-prune.sh` shows what you can safely remove — it dry-runs first and only deletes with --apply.
 > And when you move to a new machine, `bash scripts/restore-config.sh` reads the newest backup and puts your config back — it dry-runs first and backs up anything it would overwrite, so it is always reversible.
 > And to see what backups you have, `bash scripts/list-backups.sh` lists them newest first with size and time, marks the one restore-config.sh will use, and peeks at what it holds — it only reads, never deletes.
+> And to know whether to back up again, `bash scripts/check-backup.sh` compares your newest backup with your git identity and Ollama settings — it only reads, and warns (exit 1) when the config changed after the last backup, so it is handy as `check-backup.sh || backup-config.sh`.
 
 ## Requirements
 
@@ -75,6 +76,7 @@ Before you run `setup.sh`, make sure your machine meets these:
 - ✅ a **prune** script to reclaim disk from models you no longer use (it dry-runs first)
 - ✅ a **backup + restore** pair to snapshot your config and put it back later (restore dry-runs first)
 - ✅ a **backup-list** script to see what backups you have, newest first, with size and time
+- ✅ a **backup-check** script that tells you if your config has changed since the last backup
 - ✅ a guide written **for self-taught developers**
 
 ## FAQ
